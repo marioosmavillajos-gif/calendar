@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Organizador</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+</head>
+<body>
+
+<h1>Mi Organizador</h1>
+
+<div class="nav-buttons">
+    <button onclick="showSchedule()">📚 Horario</button>
+    <button onclick="showCalendar()">🗓️ Calendario</button>
+</div>
+
+<!-- PANTALLA HORARIO -->
+<div id="scheduleScreen">
+
+    <h2>Horario Semanal</h2>
+
+    <button id="openActivityBtn">➕ Nueva actividad</button>
+
+    <div id="scheduleGrid" class="schedule-grid"></div>
+
+    <!-- Modal: Nueva actividad -->
+    <div id="activityModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" id="closeActivityBtn">&times;</span>
+            <h3>Nueva actividad</h3>
+            <div class="add-activity">
+                <input type="text" id="activityName" placeholder="Nombre actividad">
+                
+                <label>Color:</label>
+                <input type="color" id="activityColor">
+
+                <label>Hora inicio:</label>
+                <select id="startHour"></select>
+
+                <label>Hora fin:</label>
+                <select id="endHour"></select>
+
+                <label>Días:</label>
+                <label><input type="checkbox" value="1"> L</label>
+                <label><input type="checkbox" value="2"> M</label>
+                <label><input type="checkbox" value="3"> X</label>
+                <label><input type="checkbox" value="4"> J</label>
+                <label><input type="checkbox" value="5"> V</label>
+                <label><input type="checkbox" value="6"> S</label>
+                <label><input type="checkbox" value="7"> D</label>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelActivity">Cancelar</button>
+                    <button type="button" id="confirmAddActivity">Añadir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- PANTALLA CALENDARIO -->
+<div id="calendarScreen" style="display: none;">
+    <h2>Calendario Mensual</h2>
+
+    <div class="month-nav">
+        <button onclick="changeMonth(-1)">⬅</button>
+        <span id= "monthTitle" ></span>
+        <button onclick="changeMonth(1)">➡</button>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js').catch(function(err){
+            console.warn('Service Worker registration failed:', err);
+        });
+    });
+}
+
+if (location.protocol === 'file:') {
+    console.info('Opened via file:// — some features (install, SW) require serving over HTTP.');
+}
+</script>
+</body>
+</html>

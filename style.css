@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+:root{
+    --text-color: #2b2b2b; /* gris oscuro */
+    --muted: #6b6b6b;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 40px;
+    color: var(--text-color);
+    padding: 12px;
+    background: #f4f6f9;
+}
+
+.nav-buttons {
+    margin-bottom: 20px;
+    
+}
+
+.nav-buttons button {
+    cursor: pointer;
+    margin-right: 10px;
+    padding: 32px 56px;
+    font-size: 50px;
+    min-width: 180px;
+    color: var(--text-color);
+    background: #fff;
+    border: 2px solid #cfcfcf;
+}
+
+
+h2 {
+    margin-top: 40px;
+    font-size: 40px;
+    color: var(--text-color);
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 140px repeat(7, 1fr);
+    grid-auto-rows: 64px;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+}
+
+#scheduleGrid {
+    position: relative;
+}
+
+#scheduleScreen {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.schedule-grid div {
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    /* use flex so content (text) centers and fills the cell */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    min-height: 56px;
+    font-size: 18px;
+    color: var(--text-color);
+}
+
+.hour-label {
+    background: #f0f0f0;
+    font-weight: bold;
+    font-size: clamp(18px, 2.2vw, 28px);
+    /* ensure label fills its cell */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-color);
+}
+
+.day-header {
+    background: #ddd;
+    text-align: center;
+    font-weight: bold;
+    font-size: clamp(18px, 2.0vw, 30px);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-color);
+}
+
+/* FORCE: make headers and hour labels very large so they fill cells */
+.day-header {
+    font-size: 44px !important;
+    font-weight: 800 !important;
+}
+
+.hour-label {
+    font-size: 36px !important;
+    font-weight: 700 !important;
+}
+
+/* increase default cell text too */
+.schedule-grid > div:not(.day-header):not(.hour-label) {
+    font-size: 20px !important;
+}
+
+.activity-block {
+    color: white;
+    font-size: clamp(16px, 2.2vw, 22px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Activity block spanning multiple rows */
+.activity-block {
+    align-self: stretch;
+    justify-self: stretch;
+    padding: 6px 8px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* absolute positioned activity blocks overlay grid without shifting it */
+.activity-block[style] {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* make activity text large and bold like day headers */
+.activity-block {
+    font-size: clamp(18px, 2.0vw, 30px);
+    font-weight: 700;
+    color: #111;
+}
+
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+td {
+    cursor: pointer;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.header-day {
+    font-weight: bold;
+    background: #ddd;
+    cursor: default;
+    pointer-events: none;
+}
+
+.header-day:hover {
+    background: #ddd;
+}
+
+
+.day {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+    font-size: 30px;
+    border-radius: 8px;
+}
+
+.day:hover {
+    background: #e0e0e0;
+}
+
+.selected {
+    background: #989898;
+    color: white;
+}
+
+.month-nav {
+    margin: 10px 0;
+}
+
+/* Bigger square arrow buttons for month navigation */
+.month-nav button {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    font-size: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #cfcfcf;
+    background: #fff;
+    color: var(--text-color);
+    border-radius: 8px; /* square corners */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    
+    cursor: pointer;
+}
+
+.month-nav button:hover {
+    background: #f0f0f0;
+}
+
+/* Larger month title */
+.month-nav #monthTitle {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 12px;
+    display: inline-block;
+    vertical-align: middle;
+    text-transform: lowercase;
+}
+.month-nav #monthTitle::first-letter {
+    text-transform: uppercase;
+}
+
+/* Base button styles */
+button {
+    padding: 12px 16px;
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+}
+
+/* make nav buttons larger and ensure their text fills the button */
+.nav-buttons button {
+    padding: 24px 48px;
+    font-size: 32px;
+    min-width: 260px;
+    height: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Nueva actividad button */
+#openActivityBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    font-size: 32px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text-color);
+    border: 1px solid #cfcfcf;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+
+/* Modal content font size */
+.modal-content {
+    font-size: 32px;
+}
+
+.modal-content {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: var(--text-color);
+}
+
+/* Modal styles for Nueva actividad */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: #fff;
+    padding: 26px;
+    border-radius: 10px;
+    width: min(860px, 94%);
+    max-width: 94%;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 36px;
+    font-weight: 700;
+}
+.modal .add-activity {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    align-items: center;
+}
+.modal .add-activity input[type="text"],
+.modal .add-activity select,
+.modal .add-activity input[type="color"] {
+    grid-column: 1 / -1;
+    padding: 12px 12px;
+    border-radius: 6px;
+    font-size: 32px;
+    
+}
+.modal .add-activity label {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* make the name input larger specifically */
+#activityName {
+    font-size: 32px;
+    height: 44px;
+}
+.modal .add-activity input[type="color"] {
+    width: 48px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    font-size: 32px;
+}
+.modal-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 32px;
+}
+.modal-actions button {
+    flex: 1;
+    padding: 16px 14px;
+    border-radius: 8px;
+}
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 32px;
+}
